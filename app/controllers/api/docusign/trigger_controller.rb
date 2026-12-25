@@ -8,7 +8,7 @@ module Api
       def do_process
         return if params[:event].blank?
 
-        # we assume its a clickwrap
+        # we assume it's a clickwrap
         if params[:event].include?("click")
           process_clickwrap
         else
@@ -21,8 +21,8 @@ module Api
       # generic Envelope processing method
       def process_envelope
         custom_fields = params[:data][:envelopeSummary][:customFields]
-        # if custom fields are present, we assume its a batchId, and its an Envelope from BulkSend example
-        # if not - its an Envelope from Clickwrap confirmation
+        # if custom fields are present, we assume it's a batchId, and it's an Envelope from BulkSend example
+        # if not - it's an Envelope from Clickwrap confirmation
         if custom_fields
           process_batch_envelope
         else
@@ -47,7 +47,7 @@ module Api
         clickwrap.confirmation_envelope_sent_at = docusign_result.status_date_time
         clickwrap.confirmation_envelope_status = docusign_result.status
         clickwrap.save!
-        Rails.logger.info("Clickwrap confirmation enveloper successfully sent.")
+        Rails.logger.info("Clickwrap confirmation envelope successfully sent.")
       rescue StandardError => e
         Rails.logger.info("ERROR")
         Rails.logger.info(e)
