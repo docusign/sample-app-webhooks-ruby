@@ -2,7 +2,7 @@
 
 # rubocop:disable Metrics/ClassLength
 module Clickwraps
-  # Service for sending Bulk Envelopes
+  # Service for creating Clickwraps
   class ClickwrapService
     attr_reader :args
 

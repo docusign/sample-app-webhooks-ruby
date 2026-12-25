@@ -42,7 +42,7 @@ module JwtAuth
       @api_client = create_initial_api_client(host: Rails.configuration.aud, client_module: @client_module, debugging: false)
     end
 
-    # @return [Boolean] `true` if the token was successfully updated, `false` if consent still needs to be grant'ed
+    # @return [Boolean] `true` if the token was successfully updated, `false` if consent still needs to be granted
     # rubocop:disable Metrics/AbcSize
     # rubocop:disable Metrics/MethodLength
     def check_jwt_token

@@ -48,7 +48,7 @@ module OmniAuth
         @raw_info
       end
 
-      # @param items is an array of Hash'es that has the keys: account_id, is_default, account_name, base_uri
+      # @param items is an array of Hashes that has the keys: account_id, is_default, account_name, base_uri
       def fetch_account(items)
         @account = if options.target_account_id
                      items.find { |item| item["account_id"] == options.target_account_id }
